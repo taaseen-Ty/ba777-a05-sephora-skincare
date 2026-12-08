@@ -1,5 +1,7 @@
 # BA777 Team A05: Sephora Skincare Analytics
 
+Live site: https://ba777-a05-sephora-skincare.vercel.app
+
 Tableau Public dashboard: https://public.tableau.com/app/profile/taaseen.islam/viz/BA777_A05_Sephora/Page1_Pricebrandandproductlabels
 
 The site is one static file, `index.html`, deployed on Vercel. Notes on editing it follow.
