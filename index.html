@@ -293,6 +293,7 @@ footer a{display:block;color:#cfcfcf;text-decoration:none;padding:4px 0}footer a
 .vt button.tb::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c-teal,#5aa6a0);margin-right:8px;vertical-align:middle}
 .embed{border:1px solid var(--line);background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
 .embed iframe{display:block;border:0;width:100%;min-width:1100px;height:960px}
+.logosrc{columns:2;column-gap:28px;margin:6px 0 0;padding-left:18px}.logosrc li{break-inside:avoid;margin:2px 0}@media(max-width:700px){.logosrc{columns:1}}
 
 </style>
 </head>
@@ -344,7 +345,30 @@ A.PHOTOS = {
   categories: {},
   hero: {},      // slide number to file, e.g. 1: 'img/hero/1.jpg'
   team: {},      // name to file, only with each person's permission
-  credits: ['Brand logos (20 brands): trademarks of their respective owners, used only to identify the brands in our results.']  // EDIT ME: add where the logos came from
+  credits: ['Brand logos (20 brands): trademarks of their respective owners, used only to identify the brands in our results. Each brand\'s official website is listed below.'],
+  // Official website of each brand whose logo appears on the site (shown under Image credits on the About page).
+  logoSources: [
+    ['alpyn beauty', 'https://alpynbeauty.com'],
+    ['Benefit Cosmetics', 'https://www.benefitcosmetics.com'],
+    ['CLINIQUE', 'https://www.clinique.com'],
+    ['DAMDAM', 'https://damdamtokyo.com'],
+    ['Dermalogica', 'https://www.dermalogica.com'],
+    ['Dr. Lara Devgan Scientific Beauty', 'https://laradevganmd.com/shop'],
+    ['Drunk Elephant', 'https://www.drunkelephant.com'],
+    ['FaceGym', 'https://facegym.com'],
+    ['fresh', 'https://www.fresh.com'],
+    ['Glow Recipe', 'https://www.glowrecipe.com'],
+    ['Jack Black', 'https://www.getjackblack.com'],
+    ['LANEIGE', 'https://us.laneige.com'],
+    ['MARA', 'https://themarabeauty.com'],
+    ['Origins', 'https://www.origins.com'],
+    ['Peter Thomas Roth', 'https://www.peterthomasroth.com'],
+    ['ROSE INC', 'https://www.roseinc.com'],
+    ['Tatcha', 'https://www.tatcha.com'],
+    ['The Ordinary', 'https://theordinary.com'],
+    ['The Outset', 'https://theoutset.com'],
+    ['Youth To The People', 'https://www.youthtothepeople.com']
+  ]
 };
 
 /* ===== DATA: one table per sheet of A05-Tableau-Data-Q1-Q10.xlsx (cols = column names, rows = one array per row) ===== */
@@ -1609,7 +1633,7 @@ function aboutPage() {
     '<section class="band grey"><div class="wrap"><div class="src"><div><h3>Primary data</h3><p>nadyinky, <i>Sephora Products and Skincare Reviews</i>, Kaggle, 2023. Scraped from Sephora.com in March 2023. CC BY 4.0. <a href="https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews" target="_blank" rel="noopener">View on Kaggle</a></p></div>' +
     '<div><h3>Secondary data</h3><p>California Department of Public Health, California Safe Cosmetics Program, <i>Chemicals in Cosmetics</i>, data.ca.gov. <a href="https://data.ca.gov/dataset/chemicals-in-cosmetics" target="_blank" rel="noopener">View on data.ca.gov</a></p></div>' +
     '<div><h3>Tools and AI use</h3><p>Google Cloud Storage and BigQuery (GoogleSQL) for all data work; Tableau for the dashboard. This site, our frontend layer, was built with Claude (Anthropic); every number comes from our query outputs and was checked against the notebook. The chatbot answers only from our findings. Our prompts are in prompts.md.</p></div></div>' +
-    '<h3 style="font-size:22px;margin:28px 0 8px">Image credits</h3><ul class="credits">' + PHOTOS.credits.map(c => '<li>' + esc(c) + '</li>').join('') + '<li>All other pictures are drawn illustrations made for this site.</li></ul></div></section>' +
+    '<h3 style="font-size:22px;margin:28px 0 8px">Image credits</h3><ul class="credits">' + PHOTOS.credits.map(c => '<li>' + esc(c) + '</li>').join('') + ((PHOTOS.logoSources || []).length ? '<li>Brand logo sources (official brand websites):<ul class="logosrc">' + PHOTOS.logoSources.map(([n, u]) => '<li>' + esc(n) + ': <a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https:\/\//, '')) + '</a></li>').join('') + '</ul></li>' : '') + '<li>All other pictures are drawn illustrations made for this site.</li></ul></div></section>' +
     '<section class="band" id="team"><div class="wrap"><div class="sh"><h2>Team A05</h2><p class="mute">BA777 Business Analytics Toolbox, Boston University Questrom School of Business, Fall 2026</p></div><div class="team">' + SITE.team.map(n => { const p = n.split(' '); return '<div class="mb"><div class="av" aria-hidden="true">' + esc(p[0][0] + p[p.length - 1][0]) + photo('team', n) + '</div><p>' + esc(n) + '</p></div>'; }).join('') + '</div></div></section>';
 }
 

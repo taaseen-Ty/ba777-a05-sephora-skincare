@@ -62,7 +62,7 @@ Everything is near the top of `index.html`, in the first `<script>` block. Searc
 | Recommendation cards | `A.RECS` |
 | Chatbot quick answers and suggested questions | `A.FAQ`, `A.CHIPS` |
 | The numbers behind the chatbot, home page list and category cards | `const DATA` (one block per sheet of `A05-Tableau-Data-Q1-Q10.xlsx`) |
-| Image credits on the About page | `credits:` |
+| Image credits on the About page, and each logo's official brand website | `credits:`, `logoSources:` |
 | Brand logos | `===== LOGOS` |
 
 ## Changing a chart
