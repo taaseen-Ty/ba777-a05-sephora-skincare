@@ -1615,7 +1615,7 @@ function catCharts(c) {
 }
 function dashPage() {
   const src = SITE.tableauEmbed;
-  return '<section class="band"><div class="wrap"><p class="crumbs"><a href="#home">Home</a> / Dashboard</p><div class="sh"><h1>Interactive dashboard</h1><p class="mute">All ten questions in Tableau, on two pages: Q1 to Q6 on Page 1 and Q7 to Q10 on Page 2. Use the "Go to Page 2" and "Back to Page 1" buttons to switch pages, and the controls on the right to filter. Try "Choose a category", or click a category in Q7 follow-up to update Q8.</p></div>' +
+  return '<section class="band"><div class="wrap"><p class="crumbs"><a href="#home">Home</a> / Dashboard</p><div class="sh"><h1>Interactive dashboard</h1><p class="mute">All ten questions in Tableau, on two pages: Q1 to Q6 on Page 1 and Q7 to Q10 on Page 2. Use the "Go to Page 2" and "Back to Page 1" buttons to switch pages, and the controls on the right to filter. Try "Choose a category", or click a category in Q7 to update Q8.</p></div>' +
     '<div class="embed"><iframe src="' + esc(src) + '" title="A05 Sephora skincare dashboard in Tableau Public" loading="lazy" allowfullscreen></iframe></div>' +
     '<p class="mute small" style="margin-top:10px">Dashboard not loading? <a href="' + esc(SITE.tableauUrl) + '" target="_blank" rel="noopener">Open it on Tableau Public ↗</a></p></div></section>';
 }
