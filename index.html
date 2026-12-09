@@ -819,13 +819,13 @@ A.QUESTIONS = [
   stakeholder: 'Sephora strategy team',
   h0: 'Labeled products have the same or lower average ratings and engagement (favorites, reviews) than unlabeled products.',
   h1: 'Labeled products, especially Sephora exclusives, have higher ratings and more engagement than unlabeled products.',
-  verdict: 'Mixed', card: ['+36%', 'more loves (median) for Sephora exclusives'], tags: 'exclusive online only limited edition labels loves favorites engagement',
-  answer: 'Ratings differ by 0.03 stars or less for every label. Sephora exclusives get more engagement (a median of 13,024 loves vs 9,601, and 506 reviews per product vs 448), while limited-edition and online-only products get fewer. Within categories, exclusives rate higher in 7 of 12 and lower in 5, for example self tanners at 3.91 vs 4.22.',
+  verdict: 'Mixed', card: ['+39%', 'more loves on average for Sephora exclusives'], tags: 'exclusive online only limited edition labels loves favorites engagement',
+  answer: 'Ratings differ by 0.03 stars or less for every label. Sephora exclusives get more engagement (34,788 loves and 506 reviews per product on average, vs 24,953 and 448), while limited-edition and online-only products get fewer. Within categories, exclusives rate higher in 7 of 12 and lower in 5, for example self tanners at 3.91 vs 4.22.',
   caveat: 'Exclusives may get more loves because Sephora promotes them more, so exclusivity is associated with engagement but these comparisons do not show it causes it. Loves are favorites (loves_count), not sales.',
   views: [
   { name: 'Loves',
-    controls: [{ id: 'm', label: 'Measure', opts: [['Median Loves per Product', 'Median'], ['Avg Loves per Product', 'Average']] }],
-    title: c => c.m.startsWith('Median') ? 'Sephora exclusives get 36% more loves; online-only and limited-edition products get about half as many' : 'On average, exclusives get 39% more loves (34,788 vs 24,953)',
+    controls: [{ id: 'm', label: 'Measure', opts: [['Avg Loves per Product', 'Average'], ['Median Loves per Product', 'Median']] }],
+    title: c => c.m.startsWith('Median') ? 'Sephora exclusives get 36% more loves; online-only and limited-edition products get about half as many' : 'Labels move ratings by 0.03 stars at most, but Sephora exclusives get 39% more loves on average',
     chart: c => { const d = T('Q5_labels'), labels = [...new Set(d.map(r => r.Label))];
       const rows = labels.map(l => ({ Label: l, Without: d.find(r => r.Label === l && r['Has Label'] === 'No')[c.m], With: d.find(r => r.Label === l && r['Has Label'] === 'Yes')[c.m] }));
       return { type: 'dots', data: rows, y: 'Label', connect: true, domain: [0, c.m.startsWith('Median') ? 14000 : 36000], fmt: n0, rowH: 46,
@@ -922,15 +922,14 @@ A.QUESTIONS = [
 { id: 'q8', topic: 'cust', short: 'Stars vs recommendations',
   ask: 'How often do star ratings and customer recommendations disagree?',
   stakeholder: 'Product and customer experience teams',
-  h0: 'Disagreement means recommending a product despite giving it 1–2 stars, or not recommending it despite 4–5 stars.',
-  h1: 'Three-star reviews are neutral and left out. Only reviews that answered the recommendation question are counted.',
-  hLabels: ['Definition', 'Counting'],
-  verdict: 'Generally aligned', card: ['3.67%', 'of answered 2★ reviews still recommend'], tags: 'recommend recommendation disagree stars value gift sets lip balms',
-  answer: 'Stars and recommendations generally agree. Disagreement occurs in 0.77% of 1-star, 3.67% of 2-star, 3.43% of 4-star and 0.14% of 5-star reviews, while 35.66% of 3-star reviewers still recommend. By category, Value & Gift Sets lead 1- and 2-star disagreement (2.03% and 5.69%) and Lip Balms & Treatments lead at 4 stars (4.87%). Those reviews are worth reading to learn what star ratings miss.',
-  caveat: '167,873 reviews did not answer the recommendation question and are left out of the percentages. Small groups give unstable rates: Shop by Concern\'s 75% 4-star rate rests on 4 answered reviews and is left out of the category view.',
+  h0: 'At every star rating (excluding neutral 3-star reviews), fewer than 5% of reviews disagree with their recommendation.',
+  h1: 'At least one star rating (excluding 3 stars) has a disagreement rate of 5% or more.',
+  verdict: 'H₀ not rejected', card: ['3.67%', 'of answered 2★ reviews still recommend'], tags: 'recommend recommendation disagree stars value gift sets lip balms',
+  answer: 'Stars and recommendations generally agree. Disagreement means recommending a product despite 1–2 stars, or not recommending it despite 4–5 stars. It occurs in 0.77% of 1-star, 3.67% of 2-star, 3.43% of 4-star and 0.14% of 5-star reviews, so no star rating reaches the 5% threshold, while 35.66% of 3-star reviewers still recommend. By category, Value & Gift Sets lead 1- and 2-star disagreement (2.03% and 5.69%) and Lip Balms & Treatments lead at 4 stars (4.87%). Those reviews are worth reading to learn what star ratings miss.',
+  caveat: 'Three-star reviews are treated as neutral and left out of disagreement. 167,873 reviews did not answer the recommendation question and are left out of the percentages. Small groups give unstable rates: Shop by Concern\'s 75% 4-star rate rests on 4 answered reviews and is left out of the category view.',
   views: [
   { name: 'Recommend or not',
-    title: () => 'Recommendations flip between 2 and 4 stars, and 3-star reviewers split 36 to 64',
+    title: () => 'No star rating reaches 5% disagreement: the highest is 3.67% at 2 stars',
     chart: () => ({ type: 'stack', data: T('Q8_disagreement'), y: 'Star Rating', total: 100, fmt: pct(1), xTitle: '% of answered reviews',
       parts: [{ v: r => r['Pct Recommended'], label: 'Recommend', color: '--c-teal', ink: 'var(--bg)' }, { v: r => 100 - r['Pct Recommended'], label: 'Do not recommend', color: '--c-orange', ink: '#111' }],
       legend: [['--c-teal', 'Recommend'], ['--c-orange', 'Do not recommend']],
@@ -958,8 +957,8 @@ A.QUESTIONS = [
   h0: 'Another chemical is reported across more skincare products and brands than titanium dioxide.',
   h1: 'Titanium dioxide is reported across more skincare products and brands than any other chemical.',
   verdict: 'Supports H₁', card: ['71.4%', 'of reported products list titanium dioxide'], tags: 'chemicals titanium dioxide retinol california safety compliance',
-  answer: 'Titanium dioxide leads by a wide margin: 3,702 skincare products (71.4%) across 622 brands, against 322 products from 76 brands for high-dose retinol/retinyl esters in second place. Compliance and product teams should prioritise it for ingredient tracking and clear customer communication.',
-  caveat: 'The data covers only chemicals reported to California and does not mean a product is harmful. Brand names were standardised for capitals, spacing and punctuation before counting, though typos may still split a brand.',
+  answer: 'Titanium dioxide leads by a wide margin: 3,702 skincare products (71.4%) across 622 brands, against 322 products from 76 brands for high-dose retinol/retinyl esters in second place. Compliance and product teams should prioritize it for ingredient tracking and clear customer communication.',
+  caveat: 'The data covers only chemicals reported to California and does not mean a product is harmful. Brand names were standardized for capitals, spacing and punctuation before counting, though typos may still split a brand.',
   views: [
   { name: 'Out of 100 products',
     title: () => 'Titanium dioxide is in 71.4% of reported skincare products (622 brands)',
@@ -1081,7 +1080,7 @@ A.FAQ = [
   { k: 'retinol ingredient keyword vegan clean hyaluronic niacinamide vitamin claim highlight', a: 'Retinol is the only keyword that clears our 0.1-star benchmark: products that list it average 4.384 stars against 4.237 without, across 88 products (Q1). Common claims such as Clean at Sephora (−0.032) and Vegan (+0.001) make no real difference.', l: '#q1' },
   { k: 'sale discount markdown reduced', a: 'The 32 products on sale average 3.916 stars against 4.249 at full price, a third of a star lower (Q2). Sale status is a March 2023 snapshot, so this means Sephora discounts products customers already rate lower, not that discounts lower ratings.', l: '#q2' },
   { k: 'brand brands popular clinique mara tatcha drunk elephant ordinary most reviewed top rated', a: 'Popular brands are not the best-rated ones: the top 10 brands by rating and the top 10 by number of reviews do not overlap at all (Q4). CLINIQUE has the most reviews, 49,002, at 4.249 stars; MARA has the highest average rating, 4.861, from 944 reviews.', l: '#q4' },
-  { k: 'exclusive exclusives online only limited edition label labels rated', a: 'Labels barely change ratings: every label is within 0.03 stars (Q5). Sephora exclusives do get more engagement, a median of 13,024 loves vs 9,601, while online-only and limited-edition products get about half as many loves.', l: '#q5' },
+  { k: 'exclusive exclusives online only limited edition label labels rated', a: 'Labels barely change ratings: every label is within 0.03 stars (Q5). Sephora exclusives do get more engagement, 34,788 loves per product on average vs 24,953, while online-only and limited-edition products get fewer loves.', l: '#q5' },
   { k: 'skin type oily dry combination normal happiest satisfied', a: 'Combination skin rates highest in 8 of 12 categories and oily skin lowest in 7 of 12 (Q6), but the gap between skin types is under 0.1 stars in 9 of 12 categories. In moisturizers, oily skin averages 4.27 against 4.33 for combination.', l: '#q6' },
   { k: 'favorite favorites loves love popularity engagement', a: 'Barely. The most-favorited third of products averages 4.228 stars against 4.210 for the least-favorited third, a gap of 0.018 (Q7). Within categories, the high group clears 0.1 stars in only 4 of 12.', l: '#q7' },
   { k: 'recommend recommendation disagree agree stars star rating 3 star', a: 'Stars and recommendations almost always agree. Disagreement peaks at 3.67% of answered 2-star reviews and 3.43% of 4-star reviews (Q8). Three-star reviews split: 35.66% still recommend.', l: '#q8' },
@@ -1627,7 +1626,7 @@ function actionsPage() {
     '<div><h3>Limitations</h3><p>These are associations, not causes. The data is a March 2023 snapshot of Sephora.com, reviews come from customers who chose to leave one, and favorites and review counts measure engagement, not sales. The California match is by brand name, so it cannot confirm that a specific Sephora product contains a reported chemical, or that an unmatched brand has none. Reporting a chemical does not mean a product is harmful.</p></div></div></section>';
 }
 function aboutPage() {
-  return '<section class="band"><div class="wrap"><p class="crumbs"><a href="#home">Home</a> / About</p><div class="sh"><h1>Data and method</h1><p class="mute">Seven CSV files, merged and analysed with SQL in Google BigQuery.</p></div>' +
+  return '<section class="band"><div class="wrap"><p class="crumbs"><a href="#home">Home</a> / About</p><div class="sh"><h1>Data and method</h1><p class="mute">Seven CSV files, merged and analyzed with SQL in Google BigQuery.</p></div>' +
     '<div class="flow" aria-label="Data pipeline"><div><b>7 CSV files</b><span>5 review files, product details, California chemical reports</span></div><i aria-hidden="true">→</i><div><b>Cloud Storage</b><span>one bucket for the raw files</span></div><i aria-hidden="true">→</i><div><b>BigQuery merge</b><span>UNION ALL, then LEFT JOINs on product_id and brand name</span></div><i aria-hidden="true">→</i><div><b>Cleaning</b><span>duplicates removed, ranges and types checked</span></div><i aria-hidden="true">→</i><div class="end"><b>10 questions</b><span>SQL analysis, Tableau dashboard and this site</span></div></div>' +
     '<div class="steps"><div><b>1,094,411</b>reviews after stacking the 5 review files</div><div><b>2,351</b>skincare products; every review found its product on product_id</div><div><b>25 of 142</b>brands matched to California\'s skin care reports (5,738 rows after cleaning)</div><div><b>1,094,187</b>reviews after removing 224 exact duplicates</div></div></div></section>' +
     '<section class="band grey"><div class="wrap"><div class="src"><div><h3>Primary data</h3><p>nadyinky, <i>Sephora Products and Skincare Reviews</i>, Kaggle, 2023. Scraped from Sephora.com in March 2023. CC BY 4.0. <a href="https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews" target="_blank" rel="noopener">View on Kaggle</a></p></div>' +
