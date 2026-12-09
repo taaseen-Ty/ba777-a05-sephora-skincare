@@ -112,6 +112,7 @@ Every chart value comes from the Excel export of our BigQuery outputs. The writt
 25. "okay now do the final check, here's the notebook: pls make sure all project components are consistent, i.e dashboard and front end"
 26. "can we just put the two questions in the existing pages on the dashboard please?"
 27. "great revise it once more along with all the project materials due" (with the list of submission requirements: .ipynb file, dashboard screenshot, dashboard and website links, sources, prompts and project files)
+28. "these have been done right? Fix or check before submitting" (a teammate's checklist, including a 10-chart limit for the dashboard), then "which one adds the least drop that one"
 
 ## What the tool built (version 8)
 
@@ -119,4 +120,5 @@ Every chart value comes from the Excel export of our BigQuery outputs. The writt
 - Q8 now shows the notebook's hypotheses (fewer than 5% disagreement at every star rating) and the verdict "H₀ not rejected". Q5 now reports average loves per product (34,788 vs 24,953), as the notebook does. Spelling is American throughout.
 - Q5 and Q6 were added to Tableau Page 1, so Page 1 covers Q1 to Q6 and Page 2 covers Q7 to Q10. Q5 was recolored to the dashboard's teal and taupe, and both pages now carry a data source note.
 - The site's Dashboard page frame is taller to fit the new Page 1, and its intro describes the page buttons instead of sheet tabs.
+- To meet the 10-chart limit, the Q7 main chart came off Page 2, since its 0.018-star result is already in the page subtitle. The by-category chart stays, retitled as Q7, and the site's Dashboard intro now refers to it as Q7.
 
