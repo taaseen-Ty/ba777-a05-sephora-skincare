@@ -81,3 +81,42 @@ A typo such as a missing comma stops the whole page. To find the line, right-cli
 
 - **On the published claude.ai link:** it gives AI answers based only on your findings and tables. Each viewer approves it once.
 - **In the downloaded file:** it uses the quick answers in `A.FAQ`. Each entry is a list of keywords (`k`), an answer (`a`) and a link (`l`). Add entries for questions you expect.
+
+## Sources
+
+**Data**
+
+- nadyinky. *Sephora Products and Skincare Reviews.* Kaggle, 2023 (CC BY 4.0). https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews
+- California Department of Public Health, California Safe Cosmetics Program. *Chemicals in Cosmetics.* data.ca.gov. https://data.ca.gov/dataset/chemicals-in-cosmetics
+- All numbers come from the team's BigQuery analysis in `A05_Sephora_Skincare_Analytics.ipynb`; every chart is our Tableau Public workbook: https://public.tableau.com/app/profile/taaseen.islam/viz/BA777_A05_Sephora/Page1_Pricebrandandproductlabels
+
+**Brand logos** (each from the brand's official website)
+
+- alpyn beauty: https://alpynbeauty.com
+- Benefit Cosmetics: https://www.benefitcosmetics.com
+- CLINIQUE: https://www.clinique.com
+- DAMDAM: https://damdamtokyo.com
+- Dermalogica: https://www.dermalogica.com
+- Dr. Lara Devgan Scientific Beauty: https://laradevganmd.com/shop
+- Drunk Elephant: https://www.drunkelephant.com
+- FaceGym: https://facegym.com
+- fresh: https://www.fresh.com
+- Glow Recipe: https://www.glowrecipe.com
+- Jack Black: https://www.getjackblack.com
+- LANEIGE: https://us.laneige.com
+- MARA: https://themarabeauty.com
+- Origins: https://www.origins.com
+- Peter Thomas Roth: https://www.peterthomasroth.com
+- ROSE INC: https://www.roseinc.com
+- Tatcha: https://www.tatcha.com
+- The Ordinary: https://theordinary.com
+- The Outset: https://theoutset.com
+- Youth To The People: https://www.youthtothepeople.com
+
+The logos are trademarks of their respective owners, used only to identify the brands in our results.
+
+**Font:** Jost, Google Fonts (SIL Open Font License). https://fonts.google.com/specimen/Jost
+
+**Tools:** Claude (Anthropic), model Claude Opus 5.5, built the site; see `prompts.md`. Hosted on Vercel from this GitHub repository.
+
+This is a student project. It is not affiliated with or endorsed by Sephora or any brand shown.

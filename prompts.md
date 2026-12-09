@@ -1,6 +1,6 @@
 # Prompt log: frontend layer (BA777, Team A05)
 
-Tool: Claude (Anthropic), model Claude Opus 5.5, in one claude.ai chat, 5 to 8 December 2026. The same chat also used Claude in Chrome to edit and publish the Tableau Public workbook, and to create the GitHub repository and Vercel deployment.
+Tool: Claude (Anthropic), model Claude Opus 5.5, in one claude.ai chat, 5 to 9 December 2026. The same chat also used Claude in Chrome to edit and publish the Tableau Public workbook, and to create the GitHub repository and Vercel deployment.
 
 Live site: https://ba777-a05-sephora-skincare.vercel.app · Code: https://github.com/taaseen-Ty/ba777-a05-sephora-skincare
 Inputs given to the tool: our final notebook (`AO5_Sephora_Skincare_Analytics_v2`), the Q1–Q10 Tableau data workbook (`A05-Tableau-Data-Q1-Q10.xlsx`), our Tableau dashboard, a teammate's earlier draft page (`index.html`), and the two websites linked below for visual inspiration.
@@ -16,7 +16,7 @@ Inputs given to the tool: our final notebook (`AO5_Sephora_Skincare_Analytics_v2
 
 - Compared the earlier draft with the final notebook. The draft used the old versions of Q1 and Q2, and its Q5 figure used average rather than median loves.
 - Checked the syllabus for the frontend requirements.
-- Built `index.html`: a single-file interactive site. Its chart data was generated directly from `A05-Tableau-Data-Q1-Q10.xlsx`, and its chart colours and types match our Tableau dashboard.
+- Built `index.html`: a single-file interactive site. Its chart data was generated directly from `A05-Tableau-Data-Q1-Q10.xlsx`, and its chart colors and types match our Tableau dashboard.
 - Tested every question, tab and control in a headless browser at laptop, tablet and phone widths, in light and dark mode.
 
 ## How we checked it
@@ -107,6 +107,16 @@ Every chart value comes from the Excel export of our BigQuery outputs. The writt
 - The About page's Image credits now list the official website of each of the 20 brands whose logo appears on the site.
 - The site was put in a public GitHub repository for deployment on Vercel.
 
-## Later prompts
+## Prompts for version 8 (final check, 9 December 2026)
 
-(Add any further prompts here.)
+25. "okay now do the final check, here's the notebook: pls make sure all project components are consistent, i.e dashboard and front end"
+26. "can we just put the two questions in the existing pages on the dashboard please?"
+27. "great revise it once more along with all the project materials due" (with the list of submission requirements: .ipynb file, dashboard screenshot, dashboard and website links, sources, prompts and project files)
+
+## What the tool built (version 8)
+
+- Checked every number on the site and in Tableau against the final notebook's query outputs.
+- Q8 now shows the notebook's hypotheses (fewer than 5% disagreement at every star rating) and the verdict "H₀ not rejected". Q5 now reports average loves per product (34,788 vs 24,953), as the notebook does. Spelling is American throughout.
+- Q5 and Q6 were added to Tableau Page 1, so Page 1 covers Q1 to Q6 and Page 2 covers Q7 to Q10. Q5 was recolored to the dashboard's teal and taupe, and both pages now carry a data source note.
+- The site's Dashboard page frame is taller to fit the new Page 1, and its intro describes the page buttons instead of sheet tabs.
+
