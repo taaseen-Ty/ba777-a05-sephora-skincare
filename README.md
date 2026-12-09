@@ -88,7 +88,7 @@ A typo such as a missing comma stops the whole page. To find the line, right-cli
 
 - nadyinky. *Sephora Products and Skincare Reviews.* Kaggle, 2023 (CC BY 4.0). https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews
 - California Department of Public Health, California Safe Cosmetics Program. *Chemicals in Cosmetics.* data.ca.gov. https://data.ca.gov/dataset/chemicals-in-cosmetics
-- All numbers come from the team's BigQuery analysis in `A05_Sephora_Skincare_Analytics.ipynb`; every chart is our Tableau Public workbook: https://public.tableau.com/app/profile/taaseen.islam/viz/BA777_A05_Sephora/Page1_Pricebrandandproductlabels
+- All numbers come from the team's BigQuery analysis in `A05-Sephora-Skincare-Analytics.ipynb`; every chart is our Tableau Public workbook: https://public.tableau.com/app/profile/taaseen.islam/viz/BA777_A05_Sephora/Page1_Pricebrandandproductlabels
 
 **Brand logos** (each from the brand's official website)
 
